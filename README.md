@@ -417,7 +417,7 @@ Potential limitations include:
 
 The project uses a train/test split during the machine learning workflow.
 
-For a production-oriented version, the following metrics could be added to evaluate the regression model:
+After training, the following metrics are printed to evaluate the regression model:
 
 ```text
 MAE
@@ -426,7 +426,7 @@ RMSE
 R²
 ```
 
-This would make it possible to quantitatively compare model performance and evaluate whether the predictions are reliable enough for practical use.
+This makes it possible to quantitatively compare model performance and evaluate whether the predictions are reliable enough for practical use.
 
 ---
 
@@ -434,7 +434,7 @@ This would make it possible to quantitatively compare model performance and eval
 
 Possible improvements include:
 
-- [ ] Add MAE, MSE, RMSE, and R² evaluation
+- [x] Add MAE, MSE, RMSE, and R² evaluation
 - [ ] Add cross-validation
 - [ ] Compare Random Forest with other regression algorithms
 - [ ] Improve categorical feature encoding
