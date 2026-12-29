@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Unknown car names, transmissions, fuel types, and body conditions now produce a field-specific Persian message and skip prediction ([#4](https://github.com/Mahdiwav/car-price-prediction/issues/4)).
+
 ## [1.1.0] - 2026-12-05
 
 ### Added
