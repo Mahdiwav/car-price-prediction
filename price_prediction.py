@@ -15,7 +15,8 @@ if db == True:
             car_body_status = input("میزان لک و خطو خش ماشین را وارد کنید: ")
 
             predicted_price = predict_price(car_name, car_year, car_mileage, car_transmission, car_fuel, car_body_status, label_encoders, model)
-            print("Predicted Price:", predicted_price)
+            if predicted_price is not None:
+                print("Predicted Price:", predicted_price)
         else:
             print("There is a problem when creating ai")
     else:

@@ -43,17 +43,25 @@ def creat_ai():
         return status, label_encoders, model
     except Exception:
         return False, None, None
+
+
 def predict_price(car_name, car_year, car_mileage, car_transmission, car_fuel, car_body_status, label_encoders, model):
-    if car_name not in label_encoders['name'].classes_:
-        print(f"Warning: The car name '{car_name}' is not recognized.")
-        return None
+    categories = (
+        ('name', car_name, 'نام ماشین'),
+        ('transmission', car_transmission, 'نوع گیربکس'),
+        ('fuel', car_fuel, 'نوع سوخت'),
+        ('body_status', car_body_status, 'وضعیت بدنه'),
+    )
+    for column, value, label in categories:
+        if value not in label_encoders[column].classes_:
+            print(f"مقدار «{value}» برای {label} معتبر نیست.")
+            return None
 
-    car_name_encoded = label_encoders['name'].transform([car_name])[0]
-    car_transmission_encoded = label_encoders['transmission'].transform([car_transmission])[0]
-    car_fuel_encoded = label_encoders['fuel'].transform([car_fuel])[0]
-    car_body_status_encoded = label_encoders['body_status'].transform([car_body_status])[0]
+    features = {'year': car_year, 'mileage': car_mileage}
+    for column, value, _ in categories:
+        features[column] = label_encoders[column].transform([value])[0]
 
-    input_data = pa.DataFrame([[car_year, car_mileage, car_name_encoded, car_transmission_encoded, car_fuel_encoded,car_body_status_encoded]],columns=['year', 'mileage', 'name', 'transmission', 'fuel', 'body_status'])
+    input_data = pa.DataFrame([features])
     predicted_price = model.predict(input_data)
     return predicted_price[0]
 
